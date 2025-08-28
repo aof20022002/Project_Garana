@@ -27,7 +27,7 @@ export class Header implements OnInit {
     localStorage.removeItem('currentUser');
     this.isLoggedIn = false;
     this.currentUser = null;
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
     alert('ออกจากระบบเรียบร้อยแล้ว');
   }
 }
