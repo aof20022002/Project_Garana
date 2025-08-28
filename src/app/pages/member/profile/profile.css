@@ -1,0 +1,17 @@
+.user-info-card {
+  max-width: 350px;
+  background-color: #f8f9fa; /* สีพื้นหลังอ่อน */
+  border: 1px solid #dee2e6;
+}
+
+.user-info-card h4 {
+  color: #343a40;
+}
+
+.user-info-card p {
+  color: #495057;
+}
+
+.user-info-card img {
+  border: 3px solid #0d6efd; /* ขอบสีน้ำเงินรอบรูป */
+}

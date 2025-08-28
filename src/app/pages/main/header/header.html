@@ -1,0 +1,39 @@
+<header
+  class="bg-dark text-white p-3 d-flex justify-content-between align-items-center"
+>
+  <!-- โลโก้ -->
+  <div class="logo d-flex align-items-center">
+    <img
+      src="assets\images\garena.png"
+      alt="logo"
+      style="height: 40px; margin-right: 10px"
+    />
+    <span style="font-size: 18px">ศูนย์เติมเงินอย่างเป็นทางการ</span>
+  </div>
+
+  <!-- เมนู -->
+  <nav>
+    <!-- ถ้าไม่มี session login -->
+    <ul *ngIf="!isLoggedIn" class="nav">
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/login">เข้าสู่ระบบ</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/register">สมัครสมาชิก</a>
+      </li>
+    </ul>
+
+    <!-- ถ้ามี session login -->
+    <ul *ngIf="isLoggedIn" class="nav">
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/member/profile">โปรไฟล์</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/games">รายการเกม</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" (click)="logout()">ออกจากระบบ</a>
+      </li>
+    </ul>
+  </nav>
+</header>

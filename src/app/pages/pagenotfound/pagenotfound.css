@@ -1,0 +1,36 @@
+.notfound-wrapper {
+  height: 100vh; /* เต็มหน้าจอ */
+
+  padding: 20px;
+}
+
+.notfound-card {
+  max-width: 400px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  background-color: #fff;
+}
+
+.notfound-card h1 {
+  font-size: 6rem;
+  font-weight: 700;
+}
+
+.notfound-card h3 {
+  font-weight: 500;
+}
+
+.notfound-card p {
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.notfound-card .btn {
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem;
+  transition: transform 0.2s;
+}
+
+.notfound-card .btn:hover {
+  transform: translateY(-2px);
+}

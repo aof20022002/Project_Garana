@@ -1,0 +1,12 @@
+<app-header></app-header>
+
+<div class="container mt-5">
+  <div
+    *ngIf="currentUser"
+    class="user-info-card text-center p-4 mx-auto shadow-lg rounded"
+  >
+    <h4 class="fw-bold mb-1">ชื่อผู้ใช้: {{ currentUser.fullname }}</h4>
+    <p class="mb-1"><strong>อีเมล:</strong> {{ currentUser.email }}</p>
+    <p class="mb-0"><strong>บทบาท:</strong> {{ currentUser.role }}</p>
+  </div>
+</div>

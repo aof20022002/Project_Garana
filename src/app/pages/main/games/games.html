@@ -1,0 +1,89 @@
+<div class="container mt-4">
+  <!-- แสดงข้อมูลผู้ใช้ถ้า login -->
+  <div *ngIf="currentUser" class="mb-4 text-center">
+    <h5>สวัสดีคุณ {{ currentUser.fullname }} ({{ currentUser.role }})</h5>
+    <p>{{ currentUser.email }}</p>
+  </div>
+
+  <h3 class="text-center mb-4 fw-bold">เกมแนะนำ</h3>
+  <div class="row justify-content-center">
+    <div
+      class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4"
+      *ngFor="let game of games"
+    >
+      <div
+        class="game-card h-100 text-center p-2 shadow-sm rounded"
+        (click)="selectGame(game)"
+        style="cursor: pointer"
+      >
+        <div class="game-img-wrapper">
+          <img
+            [src]="game.image"
+            [alt]="game.name"
+            class="game-img img-fluid rounded"
+          />
+        </div>
+        <div class="game-info mt-2">
+          <h6 class="game-title mb-1">{{ game.name }}</h6>
+          <p class="game-details mb-0">{{ game.details }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- แสดงเกมที่เลือก -->
+  <div
+    *ngIf="selectedGame"
+    class="selected-game-card text-center p-2 shadow-sm rounded mx-auto"
+    style="max-width: 300px"
+  >
+    <h5 class="mb-2">{{ selectedGame.name }}</h5>
+    <img
+      [src]="selectedGame.image"
+      [alt]="selectedGame.name"
+      class="img-fluid mb-2 rounded"
+      style="max-height: 200px"
+    />
+    <p class="mb-0 small text-muted">{{ selectedGame.details }}</p>
+    <!-- ฟอร์มเติมเกม -->
+    <form (ngSubmit)="topup()">
+      <div class="mb-3">
+        <label for="userId" class="form-label">ID ผู้ใช้</label>
+        <input
+          type="text"
+          id="userId"
+          class="form-control"
+          placeholder="กรอก ID ผู้ใช้"
+          [(ngModel)]="userId"
+          name="userId"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="amount" class="form-label">จำนวนเงิน</label>
+        <input
+          type="number"
+          id="amount"
+          class="form-control"
+          placeholder="กรอกจำนวนเงิน"
+          [(ngModel)]="amount"
+          name="amount"
+          required
+          min="1"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">เติมเงิน</button>
+    </form>
+
+    <!-- Alert ลอยกลางจอ -->
+    <div
+      *ngIf="successMessage"
+      class="alert alert-success text-center position-fixed top-50 start-50 translate-middle p-3 shadow-lg"
+      style="z-index: 1050; min-width: 300px"
+    >
+      {{ successMessage }}
+    </div>
+  </div>
+</div>

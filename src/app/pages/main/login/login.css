@@ -1,0 +1,40 @@
+/* วาง login card กลางหน้าจอ */
+.login-wrapper {
+  height: 100vh; /* ครอบหน้าจอแนวตั้ง */
+  background: linear-gradient(to bottom, #f5f5f5, #e0e0e0);
+}
+
+/* Card */
+.login-card {
+  width: 360px;
+  border-radius: 12px;
+  padding: 2rem;
+  background-color: #fff;
+}
+
+/* โลโก้ */
+.login-logo {
+  width: 100px;
+  margin-bottom: 1rem;
+}
+
+/* ปรับปุ่มให้ใหญ่และเว้นระยะ */
+.btn-lg {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/* Input */
+.form-control {
+  border-radius: 8px;
+}
+
+/* Title */
+.card-title {
+  font-weight: 600;
+  color: #333;
+}
+p {
+  color: red;
+}
